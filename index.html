@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Todo App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: burlywood;
+      }
+
+      .todo-card {
+        width: 350px;
+        padding: 20px;
+        border-radius: 12px;
+        background-color: rgb(243, 243, 159);
+      }
+
+      .todo-card h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .task-name {
+        padding: 0 12px 12px;
+      }
+
+      .add-task {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .task-name {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #aaa;
+        outline: none;
+      }
+
+      .savee {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        background-color: #00bc06;
+        color: white;
+        font-size: 12px;
+      }
+
+      .card-data {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        gap: 6px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+      }
+
+      .task-title {
+        flex: 1;
+        margin-right: 10px;
+        margin-left: 10px;
+      }
+
+      .edit,
+      .delete {
+        border: none;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+
+      .edit {
+        background-color: #0073d1;
+        color: white;
+        margin-right: 5px;
+      }
+
+      .delete {
+        background-color: #ff1908;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-card">
+      <h2>Todo App</h2>
+      <div class="add-task">
+        <input class="task-name" type="text" placeholder="Enter task name" />
+        <button class="savee">save</button>
+      </div>
+      <div class="task-list"></div>
+    </div>
+    <script>
+      let taskList = document.querySelector(".task-list");
+      let input = document.querySelector(".task-name");
+      let savebtn = document.querySelector(".savee");
+      let taskName = ["task", "Code", "data"];
+
+      addArrayDatatoDom();
+
+      // save btn per event lgaya hai
+      savebtn.addEventListener("click", function () {
+        console.log("clicked");
+
+        let newTask = input.value;
+        console.log(newTask);
+
+        if (newTask == "") {
+          return;
+        }
+        taskName.push(newTask);
+        addArrayDatatoDom();
+      });
+
+      document.addEventListener("keypress", (e) => {
+        if (e.key == "Enter") {
+          let newTask = input.value;
+          console.log(newTask);
+
+          if (newTask == "") {
+            return;
+          }
+
+          taskName.push(newTask);
+
+          addArrayDatatoDom();
+        }
+      });
+
+      // yeah humne loop lagya hai har yek task per chalega foreach lo
+      function addArrayDatatoDom() {
+        taskList.innerHTML = "";
+        input.value = "";
+        taskName.forEach((task) => {
+          // yek div haii
+          let newTaskCardDataDiv = document.createElement("div");
+          // div class
+          newTaskCardDataDiv.classList.add("card-data");
+          // new task p
+          let newTaskCardDataP = document.createElement("p");
+
+          newTaskCardDataP.innerText = task;
+
+          newTaskCardDataP.classList.add("task-title");
+
+          newTaskCardDataDiv.appendChild(newTaskCardDataP);
+          // buttons delete and edit
+          let newEditBtn = document.createElement("button");
+          newEditBtn.innerText = "Edit";
+          newEditBtn.classList.add("edit");
+          let taskEditInput = document.createElement("input");
+          taskEditInput.classList.add("edit-task-input");
+          taskEditInput.classList.add("task-title");
+          newEditBtn.addEventListener("click", function () {
+            if (this.textContent == "Edit") {
+              newTaskCardDataP.style.display = "none";
+              taskEditInput.style.display = "block";
+
+              taskEditInput.value = task;
+              newTaskCardDataDiv.prepend(taskEditInput);
+              this.textContent = "Save";
+              this.style.backgroundColor = "green";
+            } else {
+              task = taskEditInput.value;
+              newTaskCardDataP.style.display = "block";
+              taskEditInput.style.display = "none";
+              newTaskCardDataP.textContent = task;
+              this.textContent = "Edit";
+              this.style.backgroundColor = "#0073d1";
+            }
+          });
+
+          let newDeleteBtn = document.createElement("button");
+          newDeleteBtn.innerText = "Delete";
+          newDeleteBtn.classList.add("delete");
+
+          newDeleteBtn.addEventListener("click", function () {
+            taskName = taskName.filter(function (item) {
+              return item !== task;
+            });
+            addArrayDatatoDom();
+          });
+
+          newTaskCardDataDiv.appendChild(newEditBtn);
+          newTaskCardDataDiv.appendChild(newDeleteBtn);
+
+          taskList.appendChild(newTaskCardDataDiv);
+        });
+      }
+    </script>
+  </body>
+</html>
